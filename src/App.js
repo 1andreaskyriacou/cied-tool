@@ -937,7 +937,7 @@ const CIEDTool = () => {
     <div className="max-w-6xl mx-auto p-4 space-y-4">
       <Card className="bg-gradient-to-r from-blue-50 to-indigo-50">
         <CardHeader>
-          <CardTitle className="text-2xl">CRM-EP Decision Support Tool</CardTitle>
+          <CardTitle className="text-2xl">CRM-CIED MDT Decision Support</CardTitle>
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-600">CIED Upgrade/Downgrade Assessment - Based on 2025 EHRA/ESC Consensus and ESC 2022/2023 Guidelines</p>
             <span className="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-semibold">v2.2</span>
