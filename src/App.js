@@ -914,7 +914,7 @@ const CIEDTool = () => {
           <CardTitle className="text-2xl">CRM-EP Decision Support Tool</CardTitle>
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-600">CIED Upgrade/Downgrade Assessment - Based on 2025 EHRA/ESC Consensus and ESC 2022/2023 Guidelines</p>
-            <span className="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-semibold">v2.2 - 2025 Consensus</span>
+            <span className="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-semibold">v2.2</span>
           </div>
         </CardHeader>
       </Card>
