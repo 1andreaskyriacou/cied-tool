@@ -676,7 +676,8 @@ const CIEDTool = () => {
         supportingFactors,
         limitingFactors
       },
-      recommendation
+      recommendation,
+      narrowQrsOverride: narrowQrsDeNovoCRT
     };
   };
 
@@ -1582,37 +1583,37 @@ const CIEDTool = () => {
                           <tbody>
                             <tr>
                               <td className="border p-2 bg-green-100 font-semibold">HIGH Applicability</td>
-                              <td className={`border p-2 text-center font-semibold ${riskBenefit.applicability.level === 'HIGH' && riskBenefit.risks.riskCategory === 'LOW' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
+                              <td className={`border p-2 text-center font-semibold ${!riskBenefit.narrowQrsOverride && riskBenefit.applicability.level === 'HIGH' && riskBenefit.risks.riskCategory === 'LOW' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
                                 STRONG RECOMMENDATION
                               </td>
-                              <td className={`border p-2 text-center font-semibold ${riskBenefit.applicability.level === 'HIGH' && riskBenefit.risks.riskCategory === 'MODERATE' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
+                              <td className={`border p-2 text-center font-semibold ${!riskBenefit.narrowQrsOverride && riskBenefit.applicability.level === 'HIGH' && riskBenefit.risks.riskCategory === 'MODERATE' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
                                 RECOMMEND
                               </td>
-                              <td className={`border p-2 text-center font-semibold ${riskBenefit.applicability.level === 'HIGH' && riskBenefit.risks.riskCategory === 'HIGH' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
+                              <td className={`border p-2 text-center font-semibold ${!riskBenefit.narrowQrsOverride && riskBenefit.applicability.level === 'HIGH' && riskBenefit.risks.riskCategory === 'HIGH' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
                                 CONSIDER MDT
                               </td>
                             </tr>
                             <tr>
                               <td className="border p-2 bg-yellow-100 font-semibold">MODERATE Applicability</td>
-                              <td className={`border p-2 text-center font-semibold ${riskBenefit.applicability.level === 'MODERATE' && riskBenefit.risks.riskCategory === 'LOW' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
+                              <td className={`border p-2 text-center font-semibold ${!riskBenefit.narrowQrsOverride && riskBenefit.applicability.level === 'MODERATE' && riskBenefit.risks.riskCategory === 'LOW' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
                                 RECOMMEND
                               </td>
-                              <td className={`border p-2 text-center font-semibold ${riskBenefit.applicability.level === 'MODERATE' && riskBenefit.risks.riskCategory === 'MODERATE' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
+                              <td className={`border p-2 text-center font-semibold ${!riskBenefit.narrowQrsOverride && riskBenefit.applicability.level === 'MODERATE' && riskBenefit.risks.riskCategory === 'MODERATE' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
                                 CONSIDER MDT
                               </td>
-                              <td className={`border p-2 text-center font-semibold ${riskBenefit.applicability.level === 'MODERATE' && riskBenefit.risks.riskCategory === 'HIGH' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
+                              <td className={`border p-2 text-center font-semibold ${!riskBenefit.narrowQrsOverride && riskBenefit.applicability.level === 'MODERATE' && riskBenefit.risks.riskCategory === 'HIGH' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
                                 MDT REQUIRED
                               </td>
                             </tr>
                             <tr>
                               <td className="border p-2 bg-red-100 font-semibold">LOW Applicability</td>
-                              <td className={`border p-2 text-center font-semibold ${riskBenefit.applicability.level === 'LOW' && riskBenefit.risks.riskCategory === 'LOW' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
+                              <td className={`border p-2 text-center font-semibold ${!riskBenefit.narrowQrsOverride && riskBenefit.applicability.level === 'LOW' && riskBenefit.risks.riskCategory === 'LOW' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
                                 CONSIDER MDT
                               </td>
-                              <td className={`border p-2 text-center font-semibold ${riskBenefit.applicability.level === 'LOW' && riskBenefit.risks.riskCategory === 'MODERATE' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
+                              <td className={`border p-2 text-center font-semibold ${!riskBenefit.narrowQrsOverride && riskBenefit.applicability.level === 'LOW' && riskBenefit.risks.riskCategory === 'MODERATE' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
                                 MDT REQUIRED
                               </td>
-                              <td className={`border p-2 text-center font-semibold ${riskBenefit.applicability.level === 'LOW' && riskBenefit.risks.riskCategory === 'HIGH' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
+                              <td className={`border p-2 text-center font-semibold ${!riskBenefit.narrowQrsOverride && riskBenefit.applicability.level === 'LOW' && riskBenefit.risks.riskCategory === 'HIGH' ? 'bg-blue-200 ring-2 ring-blue-600' : ''}`}>
                                 NOT RECOMMENDED
                               </td>
                             </tr>
@@ -1620,7 +1621,9 @@ const CIEDTool = () => {
                         </table>
                       </div>
                       <div className="mt-3 text-xs text-center text-gray-600 italic">
-                        Current patient position highlighted in blue
+                        {riskBenefit.narrowQrsOverride
+                          ? 'Matrix not applicable - QRS <130 ms is outside guidelines, so CRT is NOT RECOMMENDED regardless of risk/applicability'
+                          : 'Current patient position highlighted in blue'}
                       </div>
                     </div>
 
