@@ -184,6 +184,16 @@ const CIEDTool = () => {
     const rvPacing = parseFloat(upgrade.rvPacing);
     const age = parseFloat(upgrade.age);
     
+    // DE NOVO CRT WITH NARROW QRS (<130 ms) - outside guidelines
+    const narrowQrsDeNovo = isDeNovo && !isNaN(parseFloat(upgrade.qrs)) && parseFloat(upgrade.qrs) < 130 && upgrade.rhythm !== 'af-avj';
+    const narrowQrsAvjAblation = isDeNovo && !isNaN(parseFloat(upgrade.qrs)) && parseFloat(upgrade.qrs) < 130 && upgrade.rhythm === 'af-avj';
+    if (narrowQrsAvjAblation) {
+      warn.push('Narrow QRS but AV junction ablation: expected ~100% ventricular pacing - CRT preferred over RV pacing in HFrEF [ESC Class I · RCT · ESC 2021]');
+    }
+    if (narrowQrsDeNovo) {
+      warn.push('OUTSIDE GUIDELINES: QRS <130 ms - CRT is not recommended and shows no benefit, with possible harm (EchoCRT). Exception: HFrEF with high-degree AV block / expected high ventricular pacing burden, where CRT is preferred over RV pacing [ESC Class III (Class I for exception) · RCT · ESC 2021, EchoCRT]');
+    }
+    
     // CLASS I/IIa INDICATIONS - BUDAPEST-CRT based
     if (lvef <= 35 && rvPacing >= 20) {
       rec.push('Symptomatic HF + LVEF ≤35% despite OMT + RVP >20% → upgrade to CRT (BUDAPEST-CRT: HF hospitalisation/death HR 0.28) [ADVISED · RCT · 2025 EHRA Consensus, BUDAPEST-CRT]');
@@ -206,10 +216,10 @@ const CIEDTool = () => {
     
     // NATIVE RHYTHM - LBBB indications
     if (lvef <= 35 && parseFloat(upgrade.qrs) >= 150 && upgrade.nativeRhythm === 'lbbb') {
-      rec.push('LBBB QRS ≥150ms LVEF ≤35% (ESC Class I) [ESC Class I · Guideline · ESC 2022/2023]');
+      rec.push('LBBB QRS ≥150ms LVEF ≤35% [ESC Class I · Guideline · ESC 2022/2023]');
     }
-    if (lvef <= 35 && parseFloat(upgrade.qrs) >= 130 && upgrade.nativeRhythm === 'lbbb') {
-      rec.push('LBBB QRS 130-149ms LVEF ≤35% (ESC Class I) [ESC Class I · Guideline · ESC 2022/2023]');
+    if (lvef <= 35 && parseFloat(upgrade.qrs) >= 130 && parseFloat(upgrade.qrs) < 150 && upgrade.nativeRhythm === 'lbbb') {
+      rec.push('LBBB QRS 130-149ms LVEF ≤35% [ESC Class I · Guideline · ESC 2022/2023]');
     }
     
     // RBBB/IVCD - weaker evidence
@@ -232,16 +242,16 @@ const CIEDTool = () => {
     }
     
     // HEART FAILURE SEVERITY MARKERS
-    if (upgrade.nyha === '3') { rec.push('NYHA III [Supporting factor · HF severity marker]'); }
-    if (upgrade.nyha === '4') { rec.push('NYHA IV [Supporting factor · HF severity marker]'); }
-    if (parseFloat(upgrade.ntProBNP) > 2000) {
+    if (upgrade.nyha === '3' && !narrowQrsDeNovo) { rec.push('NYHA III [Supporting factor · HF severity marker]'); }
+    if (upgrade.nyha === '4' && !narrowQrsDeNovo) { rec.push('NYHA IV [Supporting factor · HF severity marker]'); }
+    if (parseFloat(upgrade.ntProBNP) > 2000 && !narrowQrsDeNovo) {
       rec.push('NT-proBNP >2000 [Supporting factor · HF severity marker]');
-    } else if (parseFloat(upgrade.ntProBNP) > 1000) {
+    } else if (parseFloat(upgrade.ntProBNP) > 1000 && !narrowQrsDeNovo) {
       rec.push('NT-proBNP >1000 [Supporting factor · HF severity marker]');
     }
-    if (parseFloat(upgrade.hfAdmissions) >= 2) {
+    if (parseFloat(upgrade.hfAdmissions) >= 2 && !narrowQrsDeNovo) {
       rec.push('≥2 HF admissions [Supporting factor · HF severity marker]');
-    } else if (parseFloat(upgrade.hfAdmissions) >= 1) {
+    } else if (parseFloat(upgrade.hfAdmissions) >= 1 && !narrowQrsDeNovo) {
       rec.push('Recent HF admission [Supporting factor · HF severity marker]');
     }
     
@@ -251,7 +261,7 @@ const CIEDTool = () => {
     }
     
     // GDMT
-    if (upgrade.gdmt === 'yes') {
+    if (upgrade.gdmt === 'yes' && !narrowQrsDeNovo) {
       rec.push('GDMT optimized [Supporting factor · HF severity marker]');
     } else if (upgrade.gdmt === 'no') {
       warn.push('Optimize GDMT first [Caution · Guideline · ESC 2022/2023]');
@@ -325,7 +335,7 @@ const CIEDTool = () => {
     const lvef = parseFloat(upgrade.lvef) || 0;
     const rvPacing = parseFloat(upgrade.rvPacing) || 0;
     const age = parseFloat(upgrade.age) || 0;
-    
+    const narrowQrsDeNovoCRT = upgradeType === 'crt' && isDeNovo && !isNaN(parseFloat(upgrade.qrs)) && parseFloat(upgrade.qrs) < 130 && upgrade.rhythm !== 'af-avj';
     
     // INFECTION RISK CALCULATION
     // Evidence: De novo PM/ICD 0.5-1.5%, CRT 1.5-2.5%; Upgrades 3-5%
@@ -483,6 +493,15 @@ const CIEDTool = () => {
         qolImprovement = 'Modest';
         trialReference = 'Extrapolated from BUDAPEST-CRT';
       }
+      
+      // DE NOVO CRT WITH QRS <130 ms - no expected benefit (outside guidelines)
+      if (narrowQrsDeNovoCRT) {
+        baseHfReduction = 0;
+        baseMortalityReduction = 0;
+        baseLvefImprovement = 0;
+        qolImprovement = 'None expected';
+        trialReference = 'No expected benefit - QRS <130 ms (outside guidelines)';
+      }
     } else if (upgradeType === 'icd') {
       // ICD TRIALS
       if (lvef <= 35 && upgrade.cardiomyopathyType === 'ischemic') {
@@ -622,6 +641,9 @@ const CIEDTool = () => {
     } else {
       benefitCertainty = 'Patient differs significantly from trials - actual benefit uncertain, possibly substantially lower than trial results';
     }
+    if (narrowQrsDeNovoCRT) {
+      benefitCertainty = 'No expected benefit - QRS <130 ms (outside guidelines)';
+    }
     
     // RISK-BENEFIT MATRIX
         
@@ -631,7 +653,7 @@ const CIEDTool = () => {
       'LOW': { 'LOW': 'CONSIDER', 'MODERATE': 'MDT REQUIRED', 'HIGH': 'NOT RECOMMENDED' }
     };
     
-    const recommendation = matrix[applicability][riskCategory];
+    const recommendation = narrowQrsDeNovoCRT ? 'NOT RECOMMENDED' : matrix[applicability][riskCategory];
     
     return {
       risks: { infectionRisk, mechanicalRisk, trProgressionRisk, riskCategory },
