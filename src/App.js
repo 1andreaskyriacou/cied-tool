@@ -625,6 +625,9 @@ const CIEDTool = () => {
       applicability = 'LOW';
       applicabilityRationale = 'Patient has multiple characteristics that would have excluded them from or were underrepresented in trials';
     }
+    if (narrowQrsDeNovoCRT) {
+      applicability = 'LOW';
+    }
     
     // NO BENEFIT ATTENUATION - We show actual trial results
     // Applicability affects RECOMMENDATION STRENGTH, not benefit calculations
