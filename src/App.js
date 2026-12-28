@@ -186,10 +186,22 @@ const CIEDTool = () => {
     
     // CLASS I/IIa INDICATIONS - BUDAPEST-CRT based
     if (lvef <= 35 && rvPacing >= 20) {
-      rec.push('BUDAPEST-CRT: LVEF ≤35% + RVP ≥20%');
+      rec.push('ADVISED (RCT) - 2025 Consensus: Symptomatic HF + LVEF ≤35% despite OMT + RVP >20% → upgrade to CRT (BUDAPEST-CRT: HF hospitalisation/death HR 0.28)');
     }
-    if (lvef > 35 && lvef <= 50 && rvPacing >= 20) {
-      rec.push('HRS 2023: LVEF 36-50% + RVP ≥20%');
+    if (lvef > 35 && lvef <= 40 && rvPacing >= 20) {
+      rec.push('MAY BE APPROPRIATE (Obs) - 2025 Consensus: LVEF 36-40% (or fall >10% from baseline) despite OMT + RVP >20% → consider CRT upgrade');
+    }
+    if (lvef > 40 && lvef <= 50 && rvPacing >= 20) {
+      warn.push('LVEF 41-50% + RVP >20%: outside 2025 Consensus thresholds (HRS 2023 supports upgrade with any LV decline/symptoms) - individualise at MDT');
+    }
+    if (lvef <= 40 && rvPacing >= 20) {
+      rec.push('ADVISED (>90%): Discuss at MDT - prognosis, risk/benefit, CRT-P vs CRT-D, BiV vs conduction system pacing');
+      warn.push('Do NOT defer upgrade to elective generator replacement when symptoms or LV deterioration are present (35% HF hospitalisation/death at 12 months without upgrade in BUDAPEST-CRT)');
+      warn.push('Conduction system pacing upgrade: no RCT yet (PROTECT-UP ongoing); observational data show similar gains to BiV');
+      warn.push('Exclude secondary causes of LVEF fall (arrhythmia, ischaemia, GDMT gaps); consider CMR-LGE and re-visiting diagnosis (LMNA, neuromuscular, Anderson-Fabry)');
+    }
+    if (lvef <= 35 && (upgrade.cfs === '6' || upgrade.cfs === '7' || upgrade.cfs === '8' || upgrade.cfs === '9')) {
+      warn.push('2025 Consensus: in frail patients with significant comorbidity, a pacing-only upgrade (CRT-P/CSP) may be more appropriate than CRT-D');
     }
     
     // NATIVE RHYTHM - LBBB indications
@@ -259,16 +271,16 @@ const CIEDTool = () => {
     
     // TR WARNINGS
     if (upgrade.tr === 'severe') {
-      warn.push('Severe TR - high risk of progression');
+      warn.push('Severe TR - high risk of progression. Minimise leads crossing the TV (CS lead only, His, leadless, S-ICD/EV-ICD)');
     } else if (upgrade.tr === 'moderate') {
       warn.push('Moderate TR - monitor progression');
     }
     
     // VENOUS ACCESS
     if (upgrade.venousAccess === 'occluded') {
-      warn.push('Venous occlusion - may require venoplasty/alternative access');
+      warn.push('Venous occlusion: venography before incision (ADVISED). Options - venoplasty, lead extraction (low TLE risk), contralateral implant ± tunnelling, leadless/S-ICD/EV-ICD (high TLE risk). Note venography can overestimate occlusion');
     } else if (upgrade.venousAccess === 'stenosed') {
-      warn.push('Venous stenosis');
+      warn.push('Venous stenosis: venography before incision (ADVISED); venoplasty and upgrade in one sitting. Do NOT exceed 5 leads in the SVC or 4 via one subclavian vein');
     }
     
     // INFECTION RISK
@@ -278,7 +290,7 @@ const CIEDTool = () => {
     
     // ABANDONED LEADS
     if (upgrade.abandonedLeads === 'yes') {
-      warn.push('Abandoned leads present: Consider extraction vs capping based on age/function');
+      warn.push('Abandoned leads present: extraction vs capping based on age, dwell time and function. Abandoning leads makes future extraction harder, raises infection risk and loses MRI conditionality');
     }
     
     return { rec, warn };
@@ -721,9 +733,9 @@ const CIEDTool = () => {
     
     // LOW RISK FACTORS - Evidence for low ongoing arrhythmic risk
     // LVEF recovery - KEY predictor of lower risk
-    if (lvef > 50 && downgrade.cardiomyopathyType === 'recovered') {
+    if (lvef > 45 && downgrade.cardiomyopathyType === 'recovered') {
       if (arrhythmicRisk === 'LOW' || arrhythmicRisk === 'MODERATE') {
-        riskFactors.push('LVEF recovered to >50% (substantially lower SCD risk)');
+        riskFactors.push('LVEF recovered to >45% (2025 Consensus threshold - substantially lower SCD risk)');
       }
     }
     
@@ -823,29 +835,36 @@ const CIEDTool = () => {
     }
     
     // LVEF RECOVERY SPECIFIC GUIDANCE
-    if (lvef > 35 && lvef <= 50 && downgrade.currentDevice === 'icd') {
+    if (lvef > 35 && lvef <= 45 && downgrade.currentDevice === 'icd') {
       if (appropriate === 'Unknown') {
         appropriate = 'Consider';
       }
-      consider.push('LVEF 36-50% - reassess indication per 2022/2023 ESC guidelines (consider risk factors for non-ischemic CM)');
+      consider.push('LVEF 36-45% - reassess indication per 2022/2023 ESC guidelines (consider risk factors for non-ischemic CM)');
     }
     
-    if (lvef > 50 && (downgrade.currentDevice === 'icd' || downgrade.currentDevice === 'crt-d')) {
+    if (lvef > 45 && (downgrade.currentDevice === 'icd' || downgrade.currentDevice === 'crt-d')) {
       appropriate = appropriate === 'Unknown' ? 'Consider' : appropriate;
-      rec.push('LVEF >50% - original indication may no longer apply');
+      rec.push('2025 Consensus (Fig 15): LVEF recovered >45% - original indication may no longer apply (after CRT, LVEF ≥45%: 2.3 vs 8.2 appropriate therapies per 100 patient-years, below the ~3/100 benefit threshold)');
       
       if (downgrade.everHadAppropriateShock.includes('never')) {
-        consider.push('Never had ICD therapy + LVEF normalized - consider downgrade to pacemaker if pacing needed');
+        consider.push('2025 Consensus (Fig 15): Primary prevention + no appropriate therapy + LVEF >45% → consider downgrade: CRT-D → CRT-P; ICD with pacing need → pacemaker (evaluate BiV/CSP); no pacing need → explant generator or abandon. Consider a blanking period to confirm sustained LVEF recovery');
+      }
+      if (downgrade.icdIndication === 'secondary') {
+        consider.push('AREA OF UNCERTAINTY (2025 Consensus): safety of downgrade in secondary prevention with recovered LVEF is unknown');
       }
     }
     
     // TECHNICAL CONSIDERATIONS
     if (downgrade.leadType === 'df4') {
-      consider.push('DF-4 lead: Options are (1) implant new IS-1 lead, OR (2) reprogram device with therapies disabled ("functional downgrade")');
+      consider.push('DF-4 lead (2025 Consensus) - options: (1) like-for-like generator with ICD therapies OFF (simplest, minimal risk, costly); (2) new RV pacing lead, abandon DF-4; (3) extract DF-4 and replace (higher risk); (4) DF-4 to IS-1 adaptor (very limited data); (5) DF-4 into IS-4 port of CRT-P (rarely applicable); (6) Abbott CRT-P with LV sensing - only Abbott allows this safely. MRI conditionality may be lost');
     }
     
     if (downgrade.leadType === 'df1') {
-      consider.push('DF-1 lead: Can cap high-voltage coil for true downgrade to pacemaker');
+      consider.push('DF-1 lead: connect IS-1 pace/sense pin to pacemaker; cap and bury the high-voltage pins (straightforward)');
+    }
+    
+    if (downgrade.currentDevice === 'icd' || downgrade.currentDevice === 'crt-d') {
+      consider.push('ADVISED (>90%) - 2025 Consensus: evaluate ongoing defibrillator need at every elective generator replacement, within shared decision-making (frailty, comorbidity, life expectancy, patient preference)');
     }
     
     if (downgrade.pacingDependent === 'yes') {
@@ -895,7 +914,7 @@ const CIEDTool = () => {
           <CardTitle className="text-2xl">CRM-EP Decision Support Tool</CardTitle>
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-600">CIED Upgrade/Downgrade Assessment - Based on 2025 EHRA/ESC Consensus and ESC 2022/2023 Guidelines</p>
-            <span className="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-semibold">v2.1 Enhanced</span>
+            <span className="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-semibold">v2.2 - 2025 Consensus</span>
           </div>
         </CardHeader>
       </Card>
@@ -2845,7 +2864,7 @@ const CIEDTool = () => {
                         <div className="mt-4 p-3 bg-gray-50 rounded-lg border">
                           <div className="font-bold mb-2">Technical Options for Downgrade:</div>
                           <ul className="list-disc ml-5 space-y-1 text-sm">
-                            <li>CRT-D to CRT-P: If DF-1 lead cap HV coil. If DF-4 lead implant new IS-1 lead OR reprogram CRT-D with therapies disabled</li>
+                            <li>CRT-D to CRT-P: If DF-1 lead cap HV coil. DF-4 lead: see 2025 Consensus options - like-for-like generator with therapies off, new RV pacing lead, extraction, adaptor, IS-4 port, or Abbott CRT-P with LV sensing</li>
                             <li>ICD to Pacemaker: Similar approach based on lead type and pacing dependency</li>
                             <li>DDD to VVI: Consider if atrial lead issues and minimal atrial pacing need</li>
                             <li>Device Deactivation: For end-of-life care when no pacing need exists</li>
@@ -2951,7 +2970,9 @@ const CIEDTool = () => {
           
           <p className="font-semibold mt-3">CRT Upgrades:</p>
           <ul className="list-disc ml-5 space-y-1">
-            <li>BUDAPEST-CRT Trial: 67.6% relative risk reduction in primary endpoint (death, HF hospitalization, or reduction in LVESV) vs ICD alone in patients with LVEF under 35% and RVP over 20%</li>
+            <li>BUDAPEST-CRT Trial: 67.6% relative risk reduction in primary endpoint (death, HF hospitalization, or reduction in LVESV) vs ICD alone in patients with LVEF ≤35% and RVP ≥20% (adj. OR 0.11; HF hospitalisation/death HR 0.28)</li>
+            <li>2025 EHRA/APHRS/CHRS/HRS/LAHRS Consensus (Keene et al. Europace 2025;euaf252): CRT upgrade ADVISED for LVEF ≤35% + RVP &gt;20%; MAY BE APPROPRIATE for LVEF 36-40% or fall &gt;10%; do not defer to generator replacement; minimum 20 upgrades per centre per year</li>
+            <li>Upgrade venous access (2025 Consensus): venography before incision; extra-thoracic (axillary) puncture preferred; do not exceed 5 leads in the SVC or 4 via one subclavian vein</li>
             <li>Meta-analyses show LVEF improvement (6-8%), LVESV reduction, BNP decrease, and QRS narrowing with upgrade</li>
             <li>Complication rates: 6.2-20.9% for upgrades vs 4-6% for de novo implants</li>
           </ul>
@@ -2976,6 +2997,8 @@ const CIEDTool = () => {
           <p className="font-semibold mt-3">Device Deactivation/Downgrade:</p>
           <ul className="list-disc ml-5 space-y-1">
             <li>HRS 2020: Device deactivation is ethically and legally acceptable when therapies no longer align with patient goals</li>
+            <li>2025 Consensus (Fig 15): at generator change, primary prevention + no appropriate therapy + LVEF recovered &gt;45% → consider CRT-D to CRT-P, ICD to pacemaker, or explant. Secondary prevention downgrade remains an area of uncertainty</li>
+            <li>Shared decision-making (2025 Consensus): involve the patient, compare options (including no procedure), explore values, decide together</li>
             <li>Severe frailty (Clinical Frailty Scale 7-9) associated with median survival under 1 year and high competing mortality</li>
             <li>Inappropriate shocks 3-5 or more per year significantly impair quality of life and may warrant deactivation discussion</li>
           </ul>
