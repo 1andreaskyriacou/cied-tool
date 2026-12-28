@@ -75,19 +75,19 @@ const CIEDTool = () => {
     
     // CLASS I INDICATIONS
     if (lvef <= 35 && upgrade.cardiomyopathyType === 'ischemic' && upgrade.gdmt === 'yes') {
-      rec.push('Ischemic CM LVEF ≤35% on GDMT ≥3 months (ESC Class I)');
+      rec.push('Ischemic CM LVEF ≤35% on GDMT ≥3 months [ESC Class I · Guideline · ESC 2022/2023, SCD-HeFT, MADIT-II]');
     }
     
     if (lvef <= 30 && upgrade.cardiomyopathyType === 'ischemic' && upgrade.gdmt === 'yes') {
-      rec.push('LVEF ≤30% (higher risk stratum)');
+      rec.push('LVEF ≤30% (higher risk stratum) [Supporting factor]');
     }
     
     if (lvef <= 35 && upgrade.cardiomyopathyType === 'nonischemic' && upgrade.gdmt === 'yes') {
-      rec.push('Non-ischemic CM LVEF ≤35% on GDMT ≥3 months (ESC Class IIa)');
+      rec.push('Non-ischemic CM LVEF ≤35% on GDMT ≥3 months [ESC Class IIa · Guideline · ESC 2022/2023]');
     }
     
     if (age > 70 && upgrade.cardiomyopathyType === 'nonischemic') {
-      warn.push('Age >70 in non-ischemic CM: DANISH showed no mortality benefit');
+      warn.push('Age >70 in non-ischemic CM: DANISH showed no mortality benefit [Caution · RCT · DANISH]');
     }
     
     // CLASS IIa - Non-ischemic CM with risk factors
@@ -121,57 +121,57 @@ const CIEDTool = () => {
       }
       
       if (riskFactors >= 2) {
-        rec.push(`Non-ischemic CM LVEF 35-50% with ${riskFactors} risk factors (${riskFactorList.join(', ')}) - ESC 2022/2023 Class IIa`);
+        rec.push(`Non-ischemic CM LVEF 35-50% with ${riskFactors} risk factors (${riskFactorList.join(', ')}) [ESC Class IIa · Guideline · ESC 2022/2023]`);
       } else if (riskFactors === 1) {
-        rec.push(`Non-ischemic CM LVEF 35-50% with 1 risk factor (${riskFactorList.join('')}) - consider MDT discussion`);
+        rec.push(`Non-ischemic CM LVEF 35-50% with 1 risk factor (${riskFactorList.join('')}) - consider MDT discussion [Caution · Clinical judgement]`);
       }
     }
     
     if (upgrade.geneticMutation === 'yes' && upgrade.cardiomyopathyType === 'nonischemic') {
-      warn.push('LMNA/PLN/FLNC/RBM20/DSP/TMEM43: Consider ICD even with LVEF >35% if additional risk factors present');
+      warn.push('LMNA/PLN/FLNC/RBM20/DSP/TMEM43: Consider ICD even with LVEF >35% if additional risk factors present [Caution · Guideline · ESC 2022/2023]');
     }
     
     if (lvef > 35 && lvef <= 50 && upgrade.lvefRecovered === 'yes' && upgrade.cardiomyopathyType === 'nonischemic') {
-      warn.push('LVEF recently improved from ≤35%: Consider wearable defibrillator during GDMT optimization');
+      warn.push('LVEF recently improved from ≤35%: Consider wearable defibrillator during GDMT optimization [Caution · Clinical judgement]');
     }
     
     // SECONDARY PREVENTION
     if (upgrade.priorVTVF === 'yes') {
-      rec.push('Prior VT/VF (ESC Class I - secondary prevention)');
+      rec.push('Prior VT/VF - secondary prevention [ESC Class I · Guideline · ESC 2022/2023, AVID]');
     }
     
     // ADDITIONAL RISK MODIFIERS
     if (upgrade.syncope === 'unexplained' && lvef <= 35) {
-      rec.push('Unexplained syncope (additional risk modifier)');
+      rec.push('Unexplained syncope [Supporting factor · Risk modifier]');
     }
     
     if (upgrade.nsvt === 'yes' && lvef <= 35) {
-      rec.push('NSVT (additional risk modifier)');
+      rec.push('NSVT [Supporting factor · Risk modifier]');
     }
     
     if (upgrade.familyHistorySCD === 'yes' && lvef <= 35) {
-      rec.push('Family history of SCD');
+      rec.push('Family history of SCD [Supporting factor · Risk modifier]');
     }
     
     // WARNINGS - GDMT
     if (upgrade.gdmt === 'no' && lvef <= 50) {
-      warn.push('CRITICAL: Optimize GDMT ≥3 months, reassess LVEF before ICD decision');
+      warn.push('CRITICAL: Optimize GDMT ≥3 months, reassess LVEF before ICD decision [Caution · Guideline · ESC 2022/2023]');
       if (lvef <= 30 && upgrade.cardiomyopathyType === 'ischemic') {
-        warn.push('Exception: If LVEF ≤30% + ischemic CM, shorter timeline may be considered per MDT');
+        warn.push('Exception: If LVEF ≤30% + ischemic CM, shorter timeline may be considered per MDT [Caution · Clinical judgement]');
       }
     }
     
     // WARNINGS - Age and frailty
     if (age > 80) {
-      warn.push('Age >80 - consider competing mortality risks');
+      warn.push('Age >80 - consider competing mortality risks [Caution · Clinical judgement]');
     }
     
     if (upgrade.frailty === 'severe') {
-      warn.push('Severe frailty - limited survival benefit expected');
+      warn.push('Severe frailty - limited survival benefit expected [Caution · Clinical judgement]');
     }
     
     if (upgrade.priorInfection) {
-      warn.push('Prior device infection - high recurrence risk');
+      warn.push('Prior device infection - high recurrence risk [Caution · Obs · REPLACE Registry]');
     }
     
     return { rec, warn };
@@ -186,111 +186,111 @@ const CIEDTool = () => {
     
     // CLASS I/IIa INDICATIONS - BUDAPEST-CRT based
     if (lvef <= 35 && rvPacing >= 20) {
-      rec.push('ADVISED (RCT) - 2025 Consensus: Symptomatic HF + LVEF ≤35% despite OMT + RVP >20% → upgrade to CRT (BUDAPEST-CRT: HF hospitalisation/death HR 0.28)');
+      rec.push('Symptomatic HF + LVEF ≤35% despite OMT + RVP >20% → upgrade to CRT (BUDAPEST-CRT: HF hospitalisation/death HR 0.28) [ADVISED · RCT · 2025 EHRA Consensus, BUDAPEST-CRT]');
     }
     if (lvef > 35 && lvef <= 40 && rvPacing >= 20) {
-      rec.push('MAY BE APPROPRIATE (Obs) - 2025 Consensus: LVEF 36-40% (or fall >10% from baseline) despite OMT + RVP >20% → consider CRT upgrade');
+      rec.push('LVEF 36-40% (or fall >10% from baseline) despite OMT + RVP >20% → consider CRT upgrade [MAY BE APPROPRIATE · Obs · 2025 EHRA Consensus]');
     }
     if (lvef > 40 && lvef <= 50 && rvPacing >= 20) {
-      warn.push('LVEF 41-50% + RVP >20%: outside 2025 Consensus thresholds (HRS 2023 supports upgrade with any LV decline/symptoms) - individualise at MDT');
+      warn.push('LVEF 41-50% + RVP >20%: outside 2025 Consensus thresholds (HRS 2023 supports upgrade with any LV decline/symptoms) - individualise at MDT [Caution · Guideline · HRS 2023]');
     }
     if (lvef <= 40 && rvPacing >= 20) {
-      rec.push('ADVISED (>90%): Discuss at MDT - prognosis, risk/benefit, CRT-P vs CRT-D, BiV vs conduction system pacing');
-      warn.push('Do NOT defer upgrade to elective generator replacement when symptoms or LV deterioration are present (35% HF hospitalisation/death at 12 months without upgrade in BUDAPEST-CRT)');
-      warn.push('Conduction system pacing upgrade: no RCT yet (PROTECT-UP ongoing); observational data show similar gains to BiV');
-      warn.push('Exclude secondary causes of LVEF fall (arrhythmia, ischaemia, GDMT gaps); consider CMR-LGE and re-visiting diagnosis (LMNA, neuromuscular, Anderson-Fabry)');
+      rec.push('Discuss at MDT - prognosis, risk/benefit, CRT-P vs CRT-D, BiV vs conduction system pacing [ADVISED · Consensus >90% · 2025 EHRA Consensus]');
+      warn.push('Do NOT defer upgrade to elective generator replacement when symptoms or LV deterioration are present (35% HF hospitalisation/death at 12 months without upgrade in BUDAPEST-CRT) [MAY BE APPROPRIATE · RCT · 2025 EHRA Consensus, BUDAPEST-CRT]');
+      warn.push('Conduction system pacing upgrade: no RCT yet (PROTECT-UP ongoing); observational data show similar gains to BiV [Caution · Obs · 2025 EHRA Consensus]');
+      warn.push('Exclude secondary causes of LVEF fall (arrhythmia, ischaemia, GDMT gaps); consider CMR-LGE and re-visiting diagnosis (LMNA, neuromuscular, Anderson-Fabry) [Caution · Expert text · 2025 EHRA Consensus]');
     }
     if (lvef <= 35 && (upgrade.cfs === '6' || upgrade.cfs === '7' || upgrade.cfs === '8' || upgrade.cfs === '9')) {
-      warn.push('2025 Consensus: in frail patients with significant comorbidity, a pacing-only upgrade (CRT-P/CSP) may be more appropriate than CRT-D');
+      warn.push('In frail patients with significant comorbidity, a pacing-only upgrade (CRT-P/CSP) may be more appropriate than CRT-D [Caution · Expert text · 2025 EHRA Consensus]');
     }
     
     // NATIVE RHYTHM - LBBB indications
     if (lvef <= 35 && parseFloat(upgrade.qrs) >= 150 && upgrade.nativeRhythm === 'lbbb') {
-      rec.push('LBBB QRS ≥150ms LVEF ≤35% (ESC Class I)');
+      rec.push('LBBB QRS ≥150ms LVEF ≤35% (ESC Class I) [ESC Class I · Guideline · ESC 2022/2023]');
     }
     if (lvef <= 35 && parseFloat(upgrade.qrs) >= 130 && upgrade.nativeRhythm === 'lbbb') {
-      rec.push('LBBB QRS 130-149ms LVEF ≤35% (ESC Class I)');
+      rec.push('LBBB QRS 130-149ms LVEF ≤35% (ESC Class I) [ESC Class I · Guideline · ESC 2022/2023]');
     }
     
     // RBBB/IVCD - weaker evidence
     if (upgrade.nativeRhythm === 'rbbb' && parseFloat(upgrade.qrs) >= 150) {
-      warn.push('RBBB: weaker evidence than LBBB (ESC Class IIb)');
+      warn.push('RBBB: weaker evidence than LBBB [ESC Class IIb · Guideline · ESC 2022/2023]');
     }
     if (upgrade.nativeRhythm === 'ivcd' && parseFloat(upgrade.qrs) >= 150) {
-      rec.push('IVCD QRS ≥150ms (ESC Class IIa - intermediate evidence)');
+      rec.push('IVCD QRS ≥150ms - intermediate evidence [ESC Class IIa · Guideline · ESC 2022/2023]');
     }
     
     // AF CONSIDERATIONS
     if (upgrade.rhythm === 'af-uncontrolled') {
-      warn.push('AF with poor rate control: Consider AVJ ablation to achieve biventricular capture');
+      warn.push('AF with poor rate control: Consider AVJ ablation to achieve biventricular capture [Caution · Clinical judgement]');
     }
     if (upgrade.rhythm === 'af-avj') {
       rec.push('Post-AVJ ablation ensures 100% biventricular pacing');
     }
     if (upgrade.rhythm === 'af-controlled') {
-      warn.push('AF: Ensure adequate rate control for BiV capture >95%');
+      warn.push('AF: Ensure adequate rate control for BiV capture >95% [Caution · Clinical judgement]');
     }
     
     // HEART FAILURE SEVERITY MARKERS
-    if (upgrade.nyha === '3') { rec.push('NYHA III'); }
-    if (upgrade.nyha === '4') { rec.push('NYHA IV'); }
+    if (upgrade.nyha === '3') { rec.push('NYHA III [Supporting factor · HF severity marker]'); }
+    if (upgrade.nyha === '4') { rec.push('NYHA IV [Supporting factor · HF severity marker]'); }
     if (parseFloat(upgrade.ntProBNP) > 2000) {
-      rec.push('NT-proBNP >2000');
+      rec.push('NT-proBNP >2000 [Supporting factor · HF severity marker]');
     } else if (parseFloat(upgrade.ntProBNP) > 1000) {
-      rec.push('NT-proBNP >1000');
+      rec.push('NT-proBNP >1000 [Supporting factor · HF severity marker]');
     }
     if (parseFloat(upgrade.hfAdmissions) >= 2) {
-      rec.push('≥2 HF admissions');
+      rec.push('≥2 HF admissions [Supporting factor · HF severity marker]');
     } else if (parseFloat(upgrade.hfAdmissions) >= 1) {
-      rec.push('Recent HF admission');
+      rec.push('Recent HF admission [Supporting factor · HF severity marker]');
     }
     
     // QRS DURATION
     if (parseFloat(upgrade.qrs) >= 150) {
-      rec.push('QRS ≥150ms');
+      rec.push('QRS ≥150ms [Supporting factor]');
     }
     
     // GDMT
     if (upgrade.gdmt === 'yes') {
-      rec.push('GDMT optimized');
+      rec.push('GDMT optimized [Supporting factor · HF severity marker]');
     } else if (upgrade.gdmt === 'no') {
-      warn.push('Optimize GDMT first');
+      warn.push('Optimize GDMT first [Caution · Guideline · ESC 2022/2023]');
     }
     
     // AGE AND FRAILTY WARNINGS
     if (age > 85) {
-      warn.push('Age >85 - consider competing mortality');
+      warn.push('Age >85 - consider competing mortality [Caution · Clinical judgement]');
     }
     if (upgrade.cfs === '8' || upgrade.cfs === '9') {
-      warn.push('Very severe/terminal frailty (CFS 8-9) - very limited survival benefit expected');
+      warn.push('Very severe/terminal frailty (CFS 8-9) - very limited survival benefit expected [Caution · Clinical judgement]');
     } else if (upgrade.cfs === '7') {
-      warn.push('Severe frailty (CFS 7) - limited survival benefit expected');
+      warn.push('Severe frailty (CFS 7) - limited survival benefit expected [Caution · Clinical judgement]');
     } else if (upgrade.cfs === '6') {
-      warn.push('Moderate frailty (CFS 6) - consider competing mortality');
+      warn.push('Moderate frailty (CFS 6) - consider competing mortality [Caution · Clinical judgement]');
     }
     
     // TR WARNINGS
     if (upgrade.tr === 'severe') {
-      warn.push('Severe TR - high risk of progression. Minimise leads crossing the TV (CS lead only, His, leadless, S-ICD/EV-ICD)');
+      warn.push('Severe TR - high risk of progression. Minimise leads crossing the TV (CS lead only, His, leadless, S-ICD/EV-ICD) [Caution · Expert text · 2025 EHRA Consensus]');
     } else if (upgrade.tr === 'moderate') {
-      warn.push('Moderate TR - monitor progression');
+      warn.push('Moderate TR - monitor progression [Caution · Clinical judgement]');
     }
     
     // VENOUS ACCESS
     if (upgrade.venousAccess === 'occluded') {
-      warn.push('Venous occlusion: venography before incision (ADVISED). Options - venoplasty, lead extraction (low TLE risk), contralateral implant ± tunnelling, leadless/S-ICD/EV-ICD (high TLE risk). Note venography can overestimate occlusion');
+      warn.push('Venous occlusion: venography before incision. Options - venoplasty, lead extraction (low TLE risk), contralateral implant ± tunnelling, leadless/S-ICD/EV-ICD (high TLE risk). Note venography can overestimate occlusion [ADVISED · Consensus >90% · 2025 EHRA Consensus]');
     } else if (upgrade.venousAccess === 'stenosed') {
-      warn.push('Venous stenosis: venography before incision (ADVISED); venoplasty and upgrade in one sitting. Do NOT exceed 5 leads in the SVC or 4 via one subclavian vein');
+      warn.push('Venous stenosis: venography before incision; venoplasty and upgrade in one sitting. Do NOT exceed 5 leads in the SVC or 4 via one subclavian vein [ADVISED · Consensus >90% · 2025 EHRA Consensus]');
     }
     
     // INFECTION RISK
     if (upgrade.priorInfection) {
-      warn.push('Prior infection - high recurrence risk');
+      warn.push('Prior infection - high recurrence risk [Caution · Obs · REPLACE Registry]');
     }
     
     // ABANDONED LEADS
     if (upgrade.abandonedLeads === 'yes') {
-      warn.push('Abandoned leads present: extraction vs capping based on age, dwell time and function. Abandoning leads makes future extraction harder, raises infection risk and loses MRI conditionality');
+      warn.push('Abandoned leads present: extraction vs capping based on age, dwell time and function. Abandoning leads makes future extraction harder, raises infection risk and loses MRI conditionality [Caution · Expert text · 2025 EHRA Consensus]');
     }
     
     return { rec, warn };
@@ -301,22 +301,22 @@ const CIEDTool = () => {
     const warn = [];
     
     if (upgrade.pacemakerSyndrome === 'yes') {
-      rec.push('Pacemaker syndrome');
+      rec.push('Pacemaker syndrome [Supporting factor]');
     }
     if (upgrade.atrialPacingNeed === 'high') {
-      rec.push('High atrial pacing need');
+      rec.push('High atrial pacing need [Supporting factor]');
     }
     if (upgrade.syncope === 'recurrent') {
-      rec.push('Recurrent syncope');
+      rec.push('Recurrent syncope [Supporting factor]');
     }
     if (parseFloat(upgrade.age) > 80) {
-      warn.push('Age >80');
+      warn.push('Age >80 [Caution · Clinical judgement]');
     }
     if (upgrade.venousAccess === 'occluded') {
-      warn.push('Venous occlusion');
+      warn.push('Venous occlusion [Caution · Clinical judgement]');
     }
     if (upgrade.priorInfection) {
-      warn.push('Prior infection');
+      warn.push('Prior infection [Caution · Obs · REPLACE Registry]');
     }
     return { rec, warn };
   };
@@ -759,12 +759,12 @@ const CIEDTool = () => {
     // ABSOLUTE INDICATIONS FOR DOWNGRADE
     if (downgrade.terminalIllness === 'yes') {
       appropriate = 'Strongly Consider';
-      rec.push('Terminal illness diagnosis');
+      rec.push('Terminal illness diagnosis [Supporting factor]');
     }
     
     if (downgrade.lifeExpectancy === '<6months') {
       appropriate = 'Strongly Consider';
-      rec.push('Life expectancy less than 6 months');
+      rec.push('Life expectancy less than 6 months [Supporting factor]');
     }
     
     if (downgrade.goalsOfCare === 'comfort') {
@@ -782,10 +782,10 @@ const CIEDTool = () => {
       const age = parseFloat(downgrade.age);
       if (age > 80 || downgrade.lifeExpectancy === '6-12months' || downgrade.frailty === '8' || downgrade.frailty === '9') {
         appropriate = 'Strongly Consider';
-        rec.push(`Severe/very severe frailty (CFS ${downgrade.frailty}) with limited life expectancy`);
+        rec.push(`Severe/very severe frailty (CFS ${downgrade.frailty}) with limited life expectancy [Supporting factor]`);
       } else if (appropriate !== 'Strongly Consider') {
         appropriate = 'Consider';
-        rec.push('Severe frailty (CFS 7) - competing mortality risks likely exceed arrhythmic risk');
+        rec.push('Severe frailty (CFS 7) - competing mortality risks likely exceed arrhythmic risk [Supporting factor]');
       }
     }
     
@@ -793,14 +793,14 @@ const CIEDTool = () => {
       const age = parseFloat(downgrade.age);
       if (age > 85 || downgrade.lifeExpectancy === '6-12months') {
         appropriate = appropriate === 'Unknown' ? 'Consider' : appropriate;
-        rec.push('Moderate frailty (CFS 6) in very elderly patient');
+        rec.push('Moderate frailty (CFS 6) in very elderly patient [Supporting factor]');
       }
     }
     
     const age = parseFloat(downgrade.age);
     if (age > 90 && appropriate === 'Unknown') {
       appropriate = 'Consider';
-      rec.push('Age over 90 - limited life expectancy, high competing mortality');
+      rec.push('Age over 90 - limited life expectancy, high competing mortality [Supporting factor]');
     }
     
     // INAPPROPRIATE SHOCKS - QOL consideration
@@ -808,30 +808,30 @@ const CIEDTool = () => {
       if (appropriate === 'Unknown') {
         appropriate = 'Consider';
       }
-      rec.push('Recurrent inappropriate shocks significantly affecting quality of life');
+      rec.push('Recurrent inappropriate shocks significantly affecting quality of life [Supporting factor]');
     }
     
     if (parseFloat(downgrade.inappropriateShocks) >= 5) {
       appropriate = 'Strongly Consider';
-      rec.push('Frequent inappropriate shocks (5+ per year) - severe QoL impact (HR ~2.0 for mortality from psychological stress)');
+      rec.push('Frequent inappropriate shocks (5+ per year) - severe QoL impact (HR ~2.0 for mortality from psychological stress) [Supporting factor]');
     }
     
     // ARRHYTHMIC RISK BALANCING
     if (arrhythmicRisk === 'HIGH') {
       if (downgrade.lifeExpectancy !== '<6months' && downgrade.frailty !== '8' && downgrade.frailty !== '9') {
-        consider.push('HIGH arrhythmic risk - ICD continues to provide significant mortality benefit. Downgrade only if competing risks clearly dominate or aligned with goals of care');
+        consider.push('HIGH arrhythmic risk - ICD continues to provide significant mortality benefit. Downgrade only if competing risks clearly dominate or aligned with goals of care [Caution]');
       } else {
-        consider.push('HIGH arrhythmic risk present, but life expectancy/frailty suggests competing mortality exceeds arrhythmic risk');
+        consider.push('HIGH arrhythmic risk present, but life expectancy/frailty suggests competing mortality exceeds arrhythmic risk [Caution]');
       }
     }
     
     if (arrhythmicRisk === 'MODERATE') {
-      consider.push('MODERATE arrhythmic risk - balance against competing mortality risks and quality of life. MDT discussion recommended');
+      consider.push('MODERATE arrhythmic risk - balance against competing mortality risks and quality of life. MDT discussion recommended [Caution]');
     }
     
     if (arrhythmicRisk === 'LOW' && appropriate === 'Unknown') {
       appropriate = 'Consider';
-      consider.push('LOW arrhythmic risk - downgrade may be appropriate, especially if competing mortality concerns or patient preference');
+      consider.push('LOW arrhythmic risk - downgrade may be appropriate, especially if competing mortality concerns or patient preference [Supporting factor]');
     }
     
     // LVEF RECOVERY SPECIFIC GUIDANCE
@@ -839,40 +839,40 @@ const CIEDTool = () => {
       if (appropriate === 'Unknown') {
         appropriate = 'Consider';
       }
-      consider.push('LVEF 36-45% - reassess indication per 2022/2023 ESC guidelines (consider risk factors for non-ischemic CM)');
+      consider.push('LVEF 36-45% - reassess indication (consider risk factors for non-ischemic CM) [Caution · Guideline · ESC 2022/2023]');
     }
     
     if (lvef > 45 && (downgrade.currentDevice === 'icd' || downgrade.currentDevice === 'crt-d')) {
       appropriate = appropriate === 'Unknown' ? 'Consider' : appropriate;
-      rec.push('2025 Consensus (Fig 15): LVEF recovered >45% - original indication may no longer apply (after CRT, LVEF ≥45%: 2.3 vs 8.2 appropriate therapies per 100 patient-years, below the ~3/100 benefit threshold)');
+      rec.push('LVEF recovered >45% - original indication may no longer apply (after CRT, LVEF ≥45%: 2.3 vs 8.2 appropriate therapies per 100 patient-years, below the ~3/100 benefit threshold) [Consensus pathway · Obs (meta-analysis) · 2025 EHRA Consensus Fig 15]');
       
       if (downgrade.everHadAppropriateShock.includes('never')) {
-        consider.push('2025 Consensus (Fig 15): Primary prevention + no appropriate therapy + LVEF >45% → consider downgrade: CRT-D → CRT-P; ICD with pacing need → pacemaker (evaluate BiV/CSP); no pacing need → explant generator or abandon. Consider a blanking period to confirm sustained LVEF recovery');
+        consider.push('Primary prevention + no appropriate therapy + LVEF >45% → consider downgrade: CRT-D → CRT-P; ICD with pacing need → pacemaker (evaluate BiV/CSP); no pacing need → explant generator or abandon. Consider a blanking period to confirm sustained LVEF recovery [Consensus pathway · Obs (meta-analysis) · 2025 EHRA Consensus Fig 15]');
       }
       if (downgrade.icdIndication === 'secondary') {
-        consider.push('AREA OF UNCERTAINTY (2025 Consensus): safety of downgrade in secondary prevention with recovered LVEF is unknown');
+        consider.push('Safety of downgrade in secondary prevention with recovered LVEF is unknown [AREA OF UNCERTAINTY · Consensus >90% · 2025 EHRA Consensus]');
       }
     }
     
     // TECHNICAL CONSIDERATIONS
     if (downgrade.leadType === 'df4') {
-      consider.push('DF-4 lead (2025 Consensus) - options: (1) like-for-like generator with ICD therapies OFF (simplest, minimal risk, costly); (2) new RV pacing lead, abandon DF-4; (3) extract DF-4 and replace (higher risk); (4) DF-4 to IS-1 adaptor (very limited data); (5) DF-4 into IS-4 port of CRT-P (rarely applicable); (6) Abbott CRT-P with LV sensing - only Abbott allows this safely. MRI conditionality may be lost');
+      consider.push('DF-4 lead - options: (1) like-for-like generator with ICD therapies OFF (simplest, minimal risk, costly); (2) new RV pacing lead, abandon DF-4; (3) extract DF-4 and replace (higher risk); (4) DF-4 to IS-1 adaptor (very limited data); (5) DF-4 into IS-4 port of CRT-P (rarely applicable); (6) Abbott CRT-P with LV sensing - only Abbott allows this safely. MRI conditionality may be lost [Technical · Expert text · 2025 EHRA Consensus]');
     }
     
     if (downgrade.leadType === 'df1') {
-      consider.push('DF-1 lead: connect IS-1 pace/sense pin to pacemaker; cap and bury the high-voltage pins (straightforward)');
+      consider.push('DF-1 lead: connect IS-1 pace/sense pin to pacemaker; cap and bury the high-voltage pins (straightforward) [Technical · Expert text · 2025 EHRA Consensus]');
     }
     
     if (downgrade.currentDevice === 'icd' || downgrade.currentDevice === 'crt-d') {
-      consider.push('ADVISED (>90%) - 2025 Consensus: evaluate ongoing defibrillator need at every elective generator replacement, within shared decision-making (frailty, comorbidity, life expectancy, patient preference)');
+      consider.push('Evaluate ongoing defibrillator need at every elective generator replacement, within shared decision-making (frailty, comorbidity, life expectancy, patient preference) [ADVISED · Consensus >90% · 2025 EHRA Consensus]');
     }
     
     if (downgrade.pacingDependent === 'yes') {
-      consider.push('Pacing dependent - ensure pacing capability maintained. Consider "functional downgrade" (therapies off) rather than extraction');
+      consider.push('Pacing dependent - ensure pacing capability maintained. Consider "functional downgrade" (therapies off) rather than extraction [Caution]');
     }
     
     if (appropriate === 'Unknown' && age > 85) {
-      consider.push('Advanced age - initiate goals of care discussion at next follow-up');
+      consider.push('Advanced age - initiate goals of care discussion at next follow-up [Caution]');
     }
     
     return { appropriate, rec, consider, arrhythmicRisk, riskFactors, annualArrhythmicRate };
@@ -2986,7 +2986,7 @@ const CIEDTool = () => {
           <p className="font-semibold mt-3">ICD Primary Prevention (ESC 2022/2023):</p>
           <ul className="list-disc ml-5 space-y-1">
             <li><strong>Ischemic CM:</strong> Class I for LVEF under 35% on GDMT over 3 months (SCD-HeFT, MADIT-II approximately 30% mortality reduction)</li>
-            <li><strong>Non-ischemic CM:</strong> Class I for LVEF under 35% on GDMT over 3 months; Class IIa for LVEF 35-50% with 2 or more risk factors</li>
+            <li><strong>Non-ischemic CM:</strong> Class IIa for LVEF under 35% on GDMT over 3 months; Class IIa for LVEF 35-50% with 2 or more risk factors</li>
             <li><strong>High-risk Mutations:</strong> LMNA, PLN, FLNC, RBM20, DSP, TMEM43 - ICD should be considered even with LVEF over 35% when combined with other risk factors</li>
             <li><strong>DANISH Trial:</strong> No mortality benefit in non-ischemic CM patients over 70 years</li>
           </ul>
