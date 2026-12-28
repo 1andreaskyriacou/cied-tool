@@ -225,7 +225,7 @@ const CIEDTool = () => {
       warn.push('AF with poor rate control: Consider AVJ ablation to achieve biventricular capture [Caution · Clinical judgement]');
     }
     if (upgrade.rhythm === 'af-avj') {
-      rec.push('Post-AVJ ablation ensures 100% biventricular pacing');
+      rec.push('Post-AVJ ablation ensures 100% biventricular pacing [Supporting factor · Clinical judgement]');
     }
     if (upgrade.rhythm === 'af-controlled') {
       warn.push('AF: Ensure adequate rate control for BiV capture >95% [Caution · Clinical judgement]');
@@ -769,12 +769,12 @@ const CIEDTool = () => {
     
     if (downgrade.goalsOfCare === 'comfort') {
       appropriate = 'Strongly Consider';
-      rec.push('Comfort-focused goals of care');
+      rec.push('Comfort-focused goals of care [Supporting factor · Guideline · HRS 2020]');
     }
     
     if (downgrade.patientPreference === 'deactivate') {
       appropriate = 'Strongly Consider';
-      rec.push('Patient requests deactivation (autonomous decision)');
+      rec.push('Patient requests deactivation (autonomous decision) [Supporting factor · Guideline · HRS 2020]');
     }
     
     // FRAILTY ASSESSMENT
